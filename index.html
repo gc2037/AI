@@ -1,83 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlueAI — Daily AI Workspace</title>
-  <style>
-    :root{--bg:#06111f;--side:#09182a;--panel:#0d1f36;--hover:#132944;--border:#1d3a5a;--blue:#3b82f6;--text:#f8fafc;--muted:#91a9c4}
-    *{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}button,textarea,input{font:inherit}button{cursor:pointer}
-    .app{display:grid;grid-template-columns:220px 1fr;height:100vh}.sidebar{padding:18px 14px;background:var(--side);border-right:1px solid var(--border);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin:3px 4px 22px}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#60a5fa,#2563eb)}
-    .new-chat,.nav button{width:100%;border-radius:9px;color:var(--text)}.new-chat{height:40px;border:1px solid #315a82;background:#102641;text-align:left;padding:0 12px}.nav{display:grid;gap:5px;margin-top:14px}.nav button{height:40px;border:0;background:transparent;color:var(--muted);text-align:left;padding:0 12px}.nav button.active,.nav button:hover{background:#142c49;color:#bfdbfe}.foot{margin-top:auto;color:var(--muted);font-size:12px;padding:12px 4px}
-    main{display:grid;grid-template-rows:64px 1fr auto;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border)}.title{font-weight:750}.top-controls{display:flex;align-items:center;gap:10px}.level-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}.dev-label{display:none;color:#fbbf24;font-size:12px;font-weight:700}
-    .workspace{overflow:auto}.content{width:min(760px,calc(100% - 32px));margin:0 auto;padding:52px 0 28px}.welcome{text-align:center}.welcome h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.04em}.welcome p{color:var(--muted);line-height:1.6;margin:0 auto;max-width:530px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}.card{padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);text-align:left;min-height:94px}.card:hover{background:var(--hover)}.card b{display:block;color:#93c5fd;font-size:18px;margin-bottom:12px}.messages{display:grid;gap:14px;margin-top:30px}.message{display:flex;gap:10px}.avatar{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:9px;background:#1d4ed8}.bubble{max-width:650px;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:11px 14px;line-height:1.55}.message.user .avatar{background:#334155}.message.user .bubble{background:#132944}
-    .composer-wrap{width:min(760px,calc(100% - 32px));margin:0 auto;padding:10px 0 18px}.composer{display:flex;align-items:end;gap:8px;padding:7px;border:1px solid #315a82;border-radius:14px;background:#0c1c30}.composer textarea{flex:1;min-height:42px;max-height:140px;resize:none;border:0;outline:0;padding:10px;background:transparent;color:var(--text)}.composer textarea::placeholder{color:#7590aa}.send,.mic{height:42px;width:42px;border:0;border-radius:10px}.send{background:var(--blue);color:white}.mic{background:transparent;color:var(--muted)}.note{text-align:center;color:#7188a2;font-size:11px;margin:7px 0 0}
-    .modal-backdrop{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:20px;background:rgba(1,7,15,.78)}.modal{width:min(380px,100%);padding:22px;border:1px solid var(--border);border-radius:15px;background:#0b1b2e;box-shadow:0 20px 70px #0008}.modal h2{margin:0 0 8px;font-size:20px}.modal p{color:var(--muted);font-size:14px;line-height:1.5}.modal input{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:#06111f;color:white;outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.modal-actions button{padding:9px 13px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:white}.modal-actions .unlock{background:var(--blue);border-color:var(--blue)}.error{min-height:18px;color:#fda4af;font-size:12px;margin-top:6px}
-    @media(max-width:650px){.app{grid-template-columns:64px 1fr}.sidebar{padding:14px 8px}.brand{justify-content:center}.brand span,.new-chat,.nav button span,.foot{display:none}.nav button{text-align:center;padding:0}.topbar{padding:0 12px}.level-wrap{gap:4px}.cards{grid-template-columns:1fr}.card{min-height:70px}.content{padding-top:32px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlueAI Advanced Workspace</title>
+<style>
+:root{--bg:#06111f;--panel:#0d1f36;--side:#09182a;--border:#1d3a5a;--blue:#3b82f6;--text:#f8fafc;--muted:#91a9c4}
+*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.app{height:100vh;display:grid;grid-template-columns:210px 1fr 260px}.sidebar,.inspector{background:var(--side);border-right:1px solid var(--border);padding:14px}.inspector{border-right:0;border-left:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;margin:2px 4px 18px}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.side-button,.nav-button{width:100%;height:38px;border:0;border-radius:8px;text-align:left;padding:0 11px}.side-button{border:1px solid #315a82;background:#102641;margin-bottom:12px}.nav-button{background:transparent;color:var(--muted);margin:2px 0}.nav-button:hover,.nav-button.active{background:#142c49;color:#bfdbfe}.section-title{color:#7890aa;font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin:18px 8px 7px}.file{width:100%;border:0;border-radius:7px;background:transparent;color:var(--muted);padding:8px 10px;text-align:left}.file.active,.file:hover{background:var(--panel);color:white}
+.main{min-width:0;display:grid;grid-template-rows:58px 1fr}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border)}.project-name{font-weight:750}.controls{display:flex;gap:7px}.control,select{height:34px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:white;padding:0 9px}.control.primary{background:var(--blue);border-color:var(--blue)}
+.workspace{min-width:0;display:grid;grid-template-rows:minmax(220px,1fr) 210px}.editor-area{display:grid;grid-template-rows:38px 1fr}.tabs{display:flex;border-bottom:1px solid var(--border);background:#081725}.tab{height:38px;border:0;border-right:1px solid var(--border);background:transparent;color:var(--muted);padding:0 14px}.tab.active{background:var(--panel);color:white;border-top:2px solid var(--blue)}textarea.editor{width:100%;height:100%;resize:none;border:0;outline:0;padding:18px 20px;background:#071522;color:#dbeafe;font:14px/1.65 Consolas,"Courier New",monospace;tab-size:2}
+.console{border-top:1px solid var(--border);background:#07111d}.console-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--border)}.console-output{height:172px;overflow:auto;padding:12px 14px;color:#86efac;font:13px/1.6 Consolas,"Courier New",monospace}.terminal-input{width:100%;border:0;border-top:1px solid #10243a;background:#07111d;color:#dbeafe;padding:9px 14px;outline:0}
+.card{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:12px;margin-bottom:10px}.card h3{font-size:13px;margin:0 0 9px}.language-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.language-grid button{border:1px solid var(--border);border-radius7px;background:#0a1a2c;color:var(--muted);padding7px;font-size12px}.language-grid button:hover{color:white;border-color:#4a7aa8}.dev-badge{display:none;color:#fbbf24;font-weight:800;font-size11px}
+.modal-backdrop{position:fixed;inset0;z-index:10;display:none;place-items:center;background:rgba(1,7,15,.78)}.modal{width:min(380px,100%);margin:20px;padding22px;border:1px solid var(--border);border-radius14px;background:#0b1b2e}.modal h2{margin0 0 8px}.modal p{color:var(--muted)}.modal input{width:100%;padding11px;border:1px solid var(--border);border-radius8px;background:#06111f;color:white}.modal-actions{display:flex;justify-content:flex-end;gap8px;margin-top14px}.modal-actions button{padding9px 13px;border:1px solid var(--border);border-radius8px;background:var(--panel)}.error{height18px;color:#fda4af;font-size12px;margin-top6px}
+@media(max-width:950px){.app{grid-template-columns:64px 1fr}.sidebar{padding:10px 7px}.brand span,.side-button span,.nav-button span,.section-title,.file span,.foot{display:none}.brand{justify-content:center}.side-button{text-align:center}.nav-button{text-align:center}.inspector{display:none}}@media(max-width:650px){.app{grid-template-columns:1fr}.sidebar{display:none}.workspace{grid-template-rows:minmax(260px,1fr)180px}.controls select{max-width:90px}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand"><div class="mark">✦</div><span>BlueAI</span></div>
-      <button class="new-chat" id="newChat">＋ <span>New chat</span></button>
-      <nav class="nav" aria-label="AI tools">
-        <button class="active" data-tool="Chat">⌂ <span>Chat</span></button>
-        <button data-tool="Voice">◉ <span>Voice</span></button>
-        <button data-tool="Images">▧ <span>Images</span></button>
-        <button data-tool="Videos">▶ <span>Videos</span></button>
-      </nav>
-      <div class="foot">Free demo · AI connection not configured</div>
-    </aside>
-    <main>
-      <header class="topbar">
-        <div class="title" id="toolTitle">Chat</div>
-        <div class="top-controls">
-          <label class="level-wrap" for="level">Level
-            <select class="select" id="level" aria-label="Assistant level">
-              <option value="Basic">Basic</option>
-              <option value="Standard">Standard</option>
-              <option value="Advanced">Advanced</option>
-              <option value="Dev Mode">Dev Mode 🔒</option>
-            </select>
-          </label>
-          <span class="dev-label" id="devLabel">DEV MODE</span>
-        </div>
-      </header>
-      <section class="workspace"><div class="content">
-        <div class="welcome" id="welcome"><h1>What do you need help with?</h1><p>Choose a tool, pick how simple or detailed you want the assistant to be, and get started.</p>
-          <div class="cards">
-            <button class="card" data-prompt="Help me plan my day"><b>✦</b>Plan my day</button>
-            <button class="card" data-prompt="Help me write a clear email"><b>✎</b>Write an email</button>
-            <button class="card" data-prompt="Help me brainstorm ideas"><b>◈</b>Brainstorm ideas</button>
-          </div>
-        </div>
-        <div class="messages" id="messages"></div>
-      </div></section>
-      <div class="composer-wrap"><form class="composer" id="composer"><button type="button" class="mic" id="mic" title="Voice input">🎙</button><textarea id="prompt" rows="1" placeholder="Type a message..."></textarea><button type="submit" class="send" aria-label="Send">➤</button></form><p class="note">Demo interface only. Connect an AI service for generated responses.</p></div>
-    </main>
-  </div>
-  <div class="modal-backdrop" id="devModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <form class="modal" id="unlockForm"><h2 id="modalTitle">Unlock Dev Mode</h2><p>Enter the developer passcode to enable the highest assistant level.</p><input id="passcode" type="password" inputmode="numeric" autocomplete="off" placeholder="Passcode" aria-label="Developer passcode"><div class="error" id="error"></div><div class="modal-actions"><button type="button" id="cancel">Cancel</button><button class="unlock" type="submit">Unlock</button></div></form>
-  </div>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="mark">✦</div><span>BlueAI Studio</span></div>
+<button class="side-button" id="newProject">＋ <span>New project</span></button>
+<div class="section-title">Workspace</div>
+<button class="nav-button active" data-view="Editor">⌘ <span>Editor</span></button>
+<button class="nav-button" data-view="Files">▣ <span>Files</span></button>
+<button class="nav-button" data-view="AI Tools">✦ <span>AI Tools</span></button>
+<div class="section-title">Files</div>
+<button class="file active" data-file="main.js"><span>JS </span><span>main.js</span></button>
+<button class="file" data-file="index.html"><span>HTML </span><span>index.html</span></button>
+<button class="file" data-file="styles.css"><span>CSS </span><span>styles.css</span></button>
+<button class="file" data-file="README.md"><span>MD </span><span>README.md</span></button>
+</aside>
+<main class="main">
+<header class="topbar"><div class="project-name">My coding workspace</div><div class="controls"><span class="dev-badge" id="devBadge">DEV MODE</span><select id="level"><option>Basic</option><option>Standard</option><option>Advanced</option><option>Dev Mode 🔒</option></select><select id="language"><option value="javascript">JavaScript</option><option value="html">HTML</option><option value="css">CSS</option><option value="typescript">TypeScript</option><option value="python">Python</option><option value="java">Java</option><option value="c">C</option><option value="cpp">C++</option><option value="csharp">C#</option><option value="go">Go</option><option value="rust">Rust</option><option value="php">PHP</option><option value="ruby">Ruby</option><option value="sql">SQL</option><option value="swift">Swift</option><option value="kotlin">Kotlin</option><option value="shell">Shell</option></select><button class="control primary" id="run">Run ▶</button></div></header>
+<section class="workspace"><div class="editor-area"><div class="tabs"><button class="tab active" id="activeTab">main.js ×</button></div><textarea class="editor" id="editor" spellcheck="false"></textarea></div><div class="console"><div class="console-head"><strong>Console</strong><button class="control" id="clear">Clear</button></div><div class="console-output" id="output"></div><input class="terminal-input" id="terminal" placeholder="JavaScript console command..."></div></section>
+</main>
+<aside class="inspector">
+<div class="card"><h3>AI Assistant</h3><textarea id="aiPrompt" style="width:100%;height70px;resizevertical;border:1px solid var(--border);border-radius8px;background:#06111f;color:white;padding9px" placeholder="Ask for code help..."></textarea><button class="control primary" id="ask" style="width:100%;margin-top8px">Ask BlueAI</button></div>
+<div class="card"><h3>Languages</h3><div class="language-grid"><button data-language="javascript">JavaScript</button><button data-language="typescript">TypeScript</button><button data-language="python">Python</button><button data-language="java">Java</button><button data-language="c">C</button><button data-language="cpp">C++</button><button data-language="csharp">C#</button><button data-language="go">Go</button><button data-language="rust">Rust</button><button data-language="php">PHP</button><button data-language="ruby">Ruby</button><button data-language="sql">SQL</button><button data-language="swift">Swift</button><button data-language="kotlin">Kotlin</button><button data-language="shell">Shell</button><button data-language="html">HTML</button></div></div>
+<div class="card"><h3>Project</h3><button class="control" id="save" style="width:100%;margin-bottom7px">Save locally</button><button class="control" id="download" style="width:100%">Download file</button></div>
+</aside>
+</div>
+<div class="modal-backdrop" id="modal"><form class="modal" id="unlock"><h2>Unlock Dev Mode</h2><p>Enter the developer passcode.</p><input id="passcode" type="password" inputmode="numeric" placeholder="Passcode"><div class="error" id="error"></div><div class="modal-actions"><button type="button" id="cancel">Cancel</button><button class="control primary" type="submit">Unlock</button></div></form></div>
 <script>
-  const promptBox=document.getElementById('prompt'), messages=document.getElementById('messages'), welcome=document.getElementById('welcome'), levelSelect=document.getElementById('level');
-  const modal=document.getElementById('devModal'), passcode=document.getElementById('passcode'), error=document.getElementById('error');
-  let unlocked=false, previousLevel='Basic';
-  levelSelect.addEventListener('change',()=>{
-    if(levelSelect.value==='Dev Mode'&&!unlocked){previousLevel='Advanced';modal.style.display='grid';passcode.value='';error.textContent='';passcode.focus()}
-    else document.getElementById('devLabel').style.display=levelSelect.value==='Dev Mode'?'inline':'none';
-  });
-  function closeModal(){modal.style.display='none';if(!unlocked)levelSelect.value=previousLevel}
-  document.getElementById('cancel').onclick=closeModal;
-  document.getElementById('unlockForm').onsubmit=e=>{e.preventDefault();if(passcode.value==='5291'){unlocked=true;levelSelect.value='Dev Mode';document.getElementById('devLabel').style.display='inline';modal.style.display='none'}else{error.textContent='Incorrect passcode. Try again.';passcode.select()}};
-  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-  document.querySelectorAll('.nav button').forEach(button=>button.onclick=()=>{document.querySelector('.nav button.active')?.classList.remove('active');button.classList.add('active');document.getElementById('toolTitle').textContent=button.dataset.tool});
-  document.querySelectorAll('.card').forEach(card=>card.onclick=()=>{promptBox.value=card.dataset.prompt;promptBox.focus()});
-  document.getElementById('newChat').onclick=()=>{messages.innerHTML='';welcome.style.display='block';promptBox.value=''};
-  document.getElementById('composer').onsubmit=e=>{e.preventDefault();const text=promptBox.value.trim();if(!text)return;welcome.style.display='none';const user=document.createElement('div');user.className='message user';user.innerHTML='<div class="avatar">Y</div><div class="bubble"></div>';user.querySelector('.bubble').textContent=text;messages.appendChild(user);promptBox.value='';const reply=document.createElement('div');reply.className='message';reply.innerHTML='<div class="avatar">✦</div><div class="bubble"></div>';reply.querySelector('.bubble').textContent=`${levelSelect.value} mode is selected. This is a front-end demo; connect an AI service to generate real answers.`;messages.appendChild(reply);document.querySelector('.workspace').scrollTop=document.querySelector('.workspace').scrollHeight};
-  promptBox.addEventListener('input',()=>{promptBox.style.height='42px';promptBox.style.height=Math.min(promptBox.scrollHeight,140)+'px'});
-  if('webkitSpeechRecognition'in window||'SpeechRecognition'in window){const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;const recognition=new Speech();recognition.onresult=e=>{promptBox.value=e.results[0][0].transcript};document.getElementById('mic').onclick=()=>recognition.start()}else document.getElementById('mic').onclick=()=>alert('Voice input is not supported in this browser.');
+const editor=document.getElementById('editor'),output=document.getElementById('output'),language=document.getElementById('language'),level=document.getElementById('level'),modal=document.getElementById('modal'),tab=document.getElementById('activeTab');
+const starters={javascript:'// JavaScript\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));',html:'<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body>\n  <h1>Hello, World!</h1>\n</body>\n</html>',css:'body {\n  margin: 0;\n  background: #06111f;\n  color: #f8fafc;\n}',typescript:'const greet = (name: string): string => `Hello, ${name}!`;\nconsole.log(greet("World"));',python:'def greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("World"))',java:'public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello, World!");\n  }\n}',c:'#include <stdio.h>\n\nint main(void) {\n  printf("Hello, World!\\n");\n  return 0;\n}',cpp:'#include <iostream>\n\nint main() {\n  std::cout << "Hello, World!" << std::endl;\n}',csharp:'using System;\n\nclass Program {\n  static void Main() {\n    Console.WriteLine("Hello, World!");\n  }\n}',go:'package main\nimport "fmt"\nfunc main() { fmt.Println("Hello, World!") }',rust:'fn main() {\n  println!("Hello, World!");\n}',php:'<?php\necho "Hello, World!";',ruby:'puts "Hello, World!"',sql:'SELECT "Hello, World!" AS message;',swift:'print("Hello, World!")',kotlin:'fun main() {\n  println("Hello, World!")\n}',shell:'#!/bin/sh\necho "Hello, World!"','README.md':'# My Project\n\nDescribe the project here.'};
+let unlocked=false,previous='Advanced',files={};
+editor.value=starters.javascript;
+document.querySelectorAll('.nav-button').forEach(b=>b.onclick=()=>{document.querySelector('.nav-button.active')?.classList.remove('active');b.classList.add('active')});
+document.querySelectorAll('.file').forEach(b=>b.onclick=()=>{document.querySelector('.file.active')?.classList.remove('active');b.classList.add('active');const name=b.dataset.file;tab.textContent=name+' ×';const ext=name.split('.').pop();const key=ext==='js'?'javascript':ext==='ts'?'typescript':ext==='py'?'python':ext==='md'?'markdown':ext==='html'?'html':ext==='css'?'css':ext;language.value=starters[key]?key:'javascript';editor.value=files[name]||starters[key]||''});
+language.onchange=()=>{editor.value=starters[language.value]||''};document.querySelectorAll('[data-language]').forEach(b=>b.onclick=()=>{language.value=b.dataset.language;editor.value=starters[b.dataset.language]||''});
+level.onchange=()=>{if(level.value==='Dev Mode'&&!unlocked){modal.style.display='grid';document.getElementById('passcode').focus()}else document.getElementById('devBadge').style.display=level.value==='Dev Mode'?'inline':'none'};
+document.getElementById('unlock').onsubmit=e=>{e.preventDefault();if(document.getElementById('passcode').value==='5291'){unlocked=true;level.value='Dev Mode';modal.style.display='none';document.getElementById('devBadge').style.display='inline'}else document.getElementById('error').textContent='Incorrect passcode.'};document.getElementById('cancel').onclick=()=>{modal.style.display='none';level.value=unlocked?'Dev Mode':'Advanced'};
+document.getElementById('clear').onclick=()=>output.textContent='';
+document.getElementById('run').onclick=()=>{output.textContent='Running '+language.value+'…\n';if(['javascript','html','css'].includes(language.value)){if(language.value==='javascript'){try{const logs=[];const sandboxConsole={log:(...a)=>logs.push(a.map(String).join(' ')),error:(...a)=>logs.push('ERROR: '+a.join(' '))};new Function('console',editor.value)(sandboxConsole);output.textContent+=logs.join('\n')||'Program completed successfully.'}catch(e){output.textContent+='ERROR: '+e.message}}else if(language.value==='html'){const frame=document.createElement('iframe');frame.style.cssText='width:100%;height:140px;border:0;background:white';frame.srcdoc=editor.value;output.appendChild(frame)}else{const frame=document.createElement('iframe');frame.style.cssText='width:100%;height:140px;border:0;background:white';frame.srcdoc='<style>'+editor.value+'</style><p>CSS preview</p>';output.appendChild(frame)}}else output.textContent+='Browser preview is available for HTML, CSS, and JavaScript. This public front end cannot safely compile '+language.value+' without a sandboxed server runner.'};
+document.getElementById('terminal').onkeydown=e=>{if(e.key==='Enter'){const command=e.currentTarget.value;e.currentTarget.value='';try{output.textContent+='> '+command+'\n'+String(new Function('return ('+command+')')())+'\n'}catch(err){try{new Function(command)();output.textContent+='> '+command+'\n'}catch(second){output.textContent+='ERROR: '+second.message+'\n'}}}};
+document.getElementById('ask').onclick=()=>{const q=document.getElementById('aiPrompt').value.trim();if(!q)return;output.textContent+='BlueAI: This interface needs a server-side AI API key to answer “'+q+'”.\n'};
+document.getElementById('save').onclick=()=>{const name=tab.textContent.replace(' ×','');files[name]=editor.value;localStorage.setItem('blueai-files',JSON.stringify(files));output.textContent+='Saved '+name+' locally.\n'};try{files=JSON.parse(localStorage.getItem('blueai-files')||'{}')}catch(e){}
+document.getElementById('download').onclick=()=>{const name=tab.textContent.replace(' ×','')||'code.txt';const blob=new Blob([editor.value],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};document.getElementById('newProject').onclick=()=>{editor.value='';tab.textContent='Untitled.txt ×';output.textContent='New project created.'};
 </script>
 </body>
 </html>
