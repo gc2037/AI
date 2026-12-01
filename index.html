@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueAI — Daily AI Workspace</title>
+  <style>
+    :root { --bg:#06111f;--side:#09182a;--panel:#0d1f36;--hover:#132944;--border:#1d3a5a;--primary:#3b82f6;--text:#f8fafc;--muted:#91a9c4 }
+    * { box-sizing:border-box }
+    body { margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(circle at 70% 20%,rgba(59,130,246,.10),transparent 26rem),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif }
+    button,textarea { font:inherit }
+    button { cursor:pointer }
+    .app { display:grid;grid-template-columns:250px minmax(0,1fr);height:100vh }
+    .sidebar { display:flex;flex-direction:column;padding:20px 16px;background:rgba(9,24,42,.96);border-right:1px solid var(--border) }
+    .brand { display:flex;align-items:center;gap:12px;height:48px;padding:0 8px;margin-bottom:20px;font-size:20px;font-weight:800 }
+    .brand-mark { display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#2563eb);box-shadow:0 8px 24px rgba(37,99,235,.32) }
+    .new-chat { width:100%;height:44px;border:1px solid #315a82;border-radius:10px;background:rgba(59,130,246,.10);color:var(--text);font-weight:700 }
+    .new-chat:hover { background:rgba(59,130,246,.18) }
+    .nav { display:grid;gap:6px;margin-top:18px }
+    .nav-button { display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left }
+    .nav-button:hover,.nav-button.active { background:rgba(59,130,246,.16);color:#93c5fd }
+    .history { min-height:0;margin-top:18px;overflow-y:auto }
+    .history-title { padding:0 12px 8px;color:#6f8dab;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em }
+    .history-item { width:100%;overflow:hidden;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);text-align:left;text-overflow:ellipsis;white-space:nowrap }
+    .history-item:hover { background:var(--panel);color:var(--text) }
+    .account { margin-top:auto;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(13,31,54,.65) }
+    .usage { display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted);font-size:13px }
+    .usage strong { color:var(--text) }.usage-track{height:5px;overflow:hidden;border-radius:99px;background:#1a3553}.usage-fill{width:32%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#60a5fa,#2563eb)}
+    .main { display:grid;grid-template-rows:72px minmax(0,1fr) auto;min-width:0 }
+    .topbar { display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--border);background:rgba(6,17,31,.78);backdrop-filter:blur(16px) }
+    .mode-title { font-weight:800 }.top-actions{display:flex;gap:8px}.icon-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--muted)}
+    .workspace { min-height:0;overflow-y:auto }.chat{width:min(820px,calc(100% - 40px));margin:0 auto;padding:40px 0 32px}
+    .welcome { max-width:620px;margin:0 auto 38px;text-align:center }.welcome h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}.welcome p{margin:0;color:var(--muted);line-height:1.6}
+    .quick-actions { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px }.quick-card{min-height:110px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--text);text-align:left}.quick-card:hover{transform:translateY(-2px);border-color:#35678f;background:var(--hover)}.quick-card span{display:block;margin-bottom:22px;color:#93c5fd;font-size:20px}
+    .messages { display:grid;gap:20px }.message{display:flex;gap:12px}.avatar{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#1d4ed8}.message.user .avatar{background:#334155}.bubble{max-width:680px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--panel);line-height:1.6}.message.user .bubble{background:#132944}
+    .composer-wrap { width:min(820px,calc(100% - 40px));margin:0 auto;padding:12px 0 20px }.composer{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid #315a82;border-radius:16px;background:#0c1c30;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+    .composer textarea{flex:1;height:44px;max-height:160px;resize:none;border:0;outline:0;padding:11px 8px;background:transparent;color:var(--text)}.composer textarea::placeholder{color:#7590aa}.send,.mic{width:44px;height:44px;flex:0 0 auto;border:0;border-radius:11px}.mic{background:transparent;color:var(--muted)}.send{background:var(--primary);color:white}.send:hover{background:#2563eb}
+    .disclaimer{text-align:center;margin:8px 0 0;color:#607d9b;font-size:12px}
+    @media(max-width:760px){.app{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:16px 10px}.brand{padding:0}.brand-name,.nav-button span,.history,.account{display:none}.nav-button{justify-content:center;padding:0}.main{grid-template-rows:64px minmax(0,1fr) auto}.topbar{padding:0 16px}.chat,.composer-wrap{width:calc(100% - 24px)}.quick-actions{grid-template-columns:1fr}.quick-card{min-height:82px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div class="brand-name">BlueAI</div></div>
+    <button class="new-chat" id="newChat">＋ New chat</button>
+    <nav class="nav" aria-label="AI tools">
+      <button class="nav-button active" data-mode="Chat"><b>⌂</b><span>Chat</span></button>
+      <button class="nav-button" data-mode="Voice"><b>◉</b><span>Voice</span></button>
+      <button class="nav-button" data-mode="Images"><b>▧</b><span>Images</span></button>
+      <button class="nav-button" data-mode="Videos"><b>▶</b><span>Videos</span></button>
+    </nav>
+    <div class="history"><div class="history-title">Recent</div><button class="history-item">Daily planning assistant</button><button class="history-item">Summarize meeting notes</button><button class="history-item">Write a project email</button></div>
+    <div class="account"><div class="usage"><span>Free usage</span><strong>32 / 100</strong></div><div class="usage-track"><div class="usage-fill"></div></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mode-title" id="modeTitle">Chat</div><div class="top-actions"><button class="icon-button" title="Theme">◐</button><button class="icon-button" title="Settings">⚙</button></div></header>
+    <section class="workspace"><div class="chat"><div class="welcome" id="welcome"><h1>What can I help you create?</h1><p>Plan your day, write, brainstorm, analyze, and turn ideas into useful work.</p><div class="quick-actions"><button class="quick-card" data-prompt="Create a plan for my workday"><span>✦</span><strong>Plan my day</strong></button><button class="quick-card" data-prompt="Help me write a professional email"><span>✎</span><strong>Write an email</strong></button><button class="quick-card" data-prompt="Brainstorm new project ideas"><span>◈</span><strong>Brainstorm</strong></button></div></div><div class="messages" id="messages"></div></div></section>
+    <div class="composer-wrap"><form class="composer" id="composer"><button type="button" class="mic" id="mic" title="Voice input">🎙</button><textarea id="prompt" rows="1" placeholder="Ask anything or describe what you want..."></textarea><button class="send" type="submit" title="Send">➤</button></form><p class="disclaimer">BlueAI can make mistakes. Check important information.</p></div>
+  </main>
+</div>
+<script>
+const prompt=document.querySelector('#prompt'), messages=document.querySelector('#messages'), welcome=document.querySelector('#welcome'), composer=document.querySelector('#composer');
+composer.addEventListener('submit',e=>{e.preventEventDefault?.()});
+composer.onsubmit=e=>{e.preventDefault();const text=prompt.value.trim();if(!text)return;welcome.style.display='none';messages.insertAdjacentHTML('beforeend',`<div class="message user"><div class="avatar">Y</div><div class="bubble"></div></div>`);messages.lastElementChild.querySelector('.bubble').textContent=text;prompt.value='';prompt.style.height='44px';setTimeout(()=>{messages.insertAdjacentHTML('beforeend',`<div class="message"><div class="avatar">✦</div><div class="bubble"></div></div>`);messages.lastElementChild.querySelector('.bubble').textContent='This is a front-end demo. Connect a server-side AI API to generate real responses.';document.querySelector('.workspace').scrollTop=document.querySelector('.workspace').scrollHeight},400)};
+prompt.addEventListener('input',()=>{prompt.style.height='44px';prompt.style.height=Math.min(prompt.scrollHeight,160)+'px'});
+document.querySelectorAll('.quick-card').forEach(card=>card.onclick=()=>{prompt.value=card.dataset.prompt;prompt.focus()});
+document.querySelectorAll('.nav-button').forEach(button=>button.onclick=()=>{document.querySelector('.nav-button.active')?.classList.remove('active');button.classList.add('active');document.querySelector('#modeTitle').textContent=button.dataset.mode});
+document.querySelector('#newChat').onclick=()=>{messages.innerHTML='';welcome.style.display='block';prompt.value=''};
+if('webkitSpeechRecognition' in window||'SpeechRecognition' in window){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;const recognition=new Recognition();recognition.onresult=e=>prompt.value=e.results[0][0].transcript;document.querySelector('#mic').onclick=()=>recognition.start()}else document.querySelector('#mic').onclick=()=>alert('Speech recognition is not supported by this browser.');
+</script>
+</body>
+</html>
