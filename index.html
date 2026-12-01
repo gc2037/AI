@@ -5,69 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BlueAI — Daily AI Workspace</title>
   <style>
-    :root { --bg:#06111f;--side:#09182a;--panel:#0d1f36;--hover:#132944;--border:#1d3a5a;--primary:#3b82f6;--text:#f8fafc;--muted:#91a9c4 }
-    * { box-sizing:border-box }
-    body { margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(circle at 70% 20%,rgba(59,130,246,.10),transparent 26rem),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif }
-    button,textarea { font:inherit }
-    button { cursor:pointer }
-    .app { display:grid;grid-template-columns:250px minmax(0,1fr);height:100vh }
-    .sidebar { display:flex;flex-direction:column;padding:20px 16px;background:rgba(9,24,42,.96);border-right:1px solid var(--border) }
-    .brand { display:flex;align-items:center;gap:12px;height:48px;padding:0 8px;margin-bottom:20px;font-size:20px;font-weight:800 }
-    .brand-mark { display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#2563eb);box-shadow:0 8px 24px rgba(37,99,235,.32) }
-    .new-chat { width:100%;height:44px;border:1px solid #315a82;border-radius:10px;background:rgba(59,130,246,.10);color:var(--text);font-weight:700 }
-    .new-chat:hover { background:rgba(59,130,246,.18) }
-    .nav { display:grid;gap:6px;margin-top:18px }
-    .nav-button { display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left }
-    .nav-button:hover,.nav-button.active { background:rgba(59,130,246,.16);color:#93c5fd }
-    .history { min-height:0;margin-top:18px;overflow-y:auto }
-    .history-title { padding:0 12px 8px;color:#6f8dab;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em }
-    .history-item { width:100%;overflow:hidden;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);text-align:left;text-overflow:ellipsis;white-space:nowrap }
-    .history-item:hover { background:var(--panel);color:var(--text) }
-    .account { margin-top:auto;padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(13,31,54,.65) }
-    .usage { display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted);font-size:13px }
-    .usage strong { color:var(--text) }.usage-track{height:5px;overflow:hidden;border-radius:99px;background:#1a3553}.usage-fill{width:32%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#60a5fa,#2563eb)}
-    .main { display:grid;grid-template-rows:72px minmax(0,1fr) auto;min-width:0 }
-    .topbar { display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--border);background:rgba(6,17,31,.78);backdrop-filter:blur(16px) }
-    .mode-title { font-weight:800 }.top-actions{display:flex;gap:8px}.icon-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--muted)}
-    .workspace { min-height:0;overflow-y:auto }.chat{width:min(820px,calc(100% - 40px));margin:0 auto;padding:40px 0 32px}
-    .welcome { max-width:620px;margin:0 auto 38px;text-align:center }.welcome h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}.welcome p{margin:0;color:var(--muted);line-height:1.6}
-    .quick-actions { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px }.quick-card{min-height:110px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--text);text-align:left}.quick-card:hover{transform:translateY(-2px);border-color:#35678f;background:var(--hover)}.quick-card span{display:block;margin-bottom:22px;color:#93c5fd;font-size:20px}
-    .messages { display:grid;gap:20px }.message{display:flex;gap:12px}.avatar{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#1d4ed8}.message.user .avatar{background:#334155}.bubble{max-width:680px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--panel);line-height:1.6}.message.user .bubble{background:#132944}
-    .composer-wrap { width:min(820px,calc(100% - 40px));margin:0 auto;padding:12px 0 20px }.composer{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid #315a82;border-radius:16px;background:#0c1c30;box-shadow:0 12px 40px rgba(0,0,0,.28)}
-    .composer textarea{flex:1;height:44px;max-height:160px;resize:none;border:0;outline:0;padding:11px 8px;background:transparent;color:var(--text)}.composer textarea::placeholder{color:#7590aa}.send,.mic{width:44px;height:44px;flex:0 0 auto;border:0;border-radius:11px}.mic{background:transparent;color:var(--muted)}.send{background:var(--primary);color:white}.send:hover{background:#2563eb}
-    .disclaimer{text-align:center;margin:8px 0 0;color:#607d9b;font-size:12px}
-    @media(max-width:760px){.app{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:16px 10px}.brand{padding:0}.brand-name,.nav-button span,.history,.account{display:none}.nav-button{justify-content:center;padding:0}.main{grid-template-rows:64px minmax(0,1fr) auto}.topbar{padding:0 16px}.chat,.composer-wrap{width:calc(100% - 24px)}.quick-actions{grid-template-columns:1fr}.quick-card{min-height:82px}}
+    :root{--bg:#06111f;--side:#09182a;--panel:#0d1f36;--hover:#132944;--border:#1d3a5a;--blue:#3b82f6;--text:#f8fafc;--muted:#91a9c4}
+    *{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}button,textarea,input{font:inherit}button{cursor:pointer}
+    .app{display:grid;grid-template-columns:220px 1fr;height:100vh}.sidebar{padding:18px 14px;background:var(--side);border-right:1px solid var(--border);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin:3px 4px 22px}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#60a5fa,#2563eb)}
+    .new-chat,.nav button{width:100%;border-radius:9px;color:var(--text)}.new-chat{height:40px;border:1px solid #315a82;background:#102641;text-align:left;padding:0 12px}.nav{display:grid;gap:5px;margin-top:14px}.nav button{height:40px;border:0;background:transparent;color:var(--muted);text-align:left;padding:0 12px}.nav button.active,.nav button:hover{background:#142c49;color:#bfdbfe}.foot{margin-top:auto;color:var(--muted);font-size:12px;padding:12px 4px}
+    main{display:grid;grid-template-rows:64px 1fr auto;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border)}.title{font-weight:750}.top-controls{display:flex;align-items:center;gap:10px}.level-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}.dev-label{display:none;color:#fbbf24;font-size:12px;font-weight:700}
+    .workspace{overflow:auto}.content{width:min(760px,calc(100% - 32px));margin:0 auto;padding:52px 0 28px}.welcome{text-align:center}.welcome h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.04em}.welcome p{color:var(--muted);line-height:1.6;margin:0 auto;max-width:530px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}.card{padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);text-align:left;min-height:94px}.card:hover{background:var(--hover)}.card b{display:block;color:#93c5fd;font-size:18px;margin-bottom:12px}.messages{display:grid;gap:14px;margin-top:30px}.message{display:flex;gap:10px}.avatar{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:9px;background:#1d4ed8}.bubble{max-width:650px;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:11px 14px;line-height:1.55}.message.user .avatar{background:#334155}.message.user .bubble{background:#132944}
+    .composer-wrap{width:min(760px,calc(100% - 32px));margin:0 auto;padding:10px 0 18px}.composer{display:flex;align-items:end;gap:8px;padding:7px;border:1px solid #315a82;border-radius:14px;background:#0c1c30}.composer textarea{flex:1;min-height:42px;max-height:140px;resize:none;border:0;outline:0;padding:10px;background:transparent;color:var(--text)}.composer textarea::placeholder{color:#7590aa}.send,.mic{height:42px;width:42px;border:0;border-radius:10px}.send{background:var(--blue);color:white}.mic{background:transparent;color:var(--muted)}.note{text-align:center;color:#7188a2;font-size:11px;margin:7px 0 0}
+    .modal-backdrop{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:20px;background:rgba(1,7,15,.78)}.modal{width:min(380px,100%);padding:22px;border:1px solid var(--border);border-radius:15px;background:#0b1b2e;box-shadow:0 20px 70px #0008}.modal h2{margin:0 0 8px;font-size:20px}.modal p{color:var(--muted);font-size:14px;line-height:1.5}.modal input{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:#06111f;color:white;outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.modal-actions button{padding:9px 13px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:white}.modal-actions .unlock{background:var(--blue);border-color:var(--blue)}.error{min-height:18px;color:#fda4af;font-size:12px;margin-top:6px}
+    @media(max-width:650px){.app{grid-template-columns:64px 1fr}.sidebar{padding:14px 8px}.brand{justify-content:center}.brand span,.new-chat,.nav button span,.foot{display:none}.nav button{text-align:center;padding:0}.topbar{padding:0 12px}.level-wrap{gap:4px}.cards{grid-template-columns:1fr}.card{min-height:70px}.content{padding-top:32px}}
   </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">✦</div><div class="brand-name">BlueAI</div></div>
-    <button class="new-chat" id="newChat">＋ New chat</button>
-    <nav class="nav" aria-label="AI tools">
-      <button class="nav-button active" data-mode="Chat"><b>⌂</b><span>Chat</span></button>
-      <button class="nav-button" data-mode="Voice"><b>◉</b><span>Voice</span></button>
-      <button class="nav-button" data-mode="Images"><b>▧</b><span>Images</span></button>
-      <button class="nav-button" data-mode="Videos"><b>▶</b><span>Videos</span></button>
-    </nav>
-    <div class="history"><div class="history-title">Recent</div><button class="history-item">Daily planning assistant</button><button class="history-item">Summarize meeting notes</button><button class="history-item">Write a project email</button></div>
-    <div class="account"><div class="usage"><span>Free usage</span><strong>32 / 100</strong></div><div class="usage-track"><div class="usage-fill"></div></div></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><div class="mode-title" id="modeTitle">Chat</div><div class="top-actions"><button class="icon-button" title="Theme">◐</button><button class="icon-button" title="Settings">⚙</button></div></header>
-    <section class="workspace"><div class="chat"><div class="welcome" id="welcome"><h1>What can I help you create?</h1><p>Plan your day, write, brainstorm, analyze, and turn ideas into useful work.</p><div class="quick-actions"><button class="quick-card" data-prompt="Create a plan for my workday"><span>✦</span><strong>Plan my day</strong></button><button class="quick-card" data-prompt="Help me write a professional email"><span>✎</span><strong>Write an email</strong></button><button class="quick-card" data-prompt="Brainstorm new project ideas"><span>◈</span><strong>Brainstorm</strong></button></div></div><div class="messages" id="messages"></div></div></section>
-    <div class="composer-wrap"><form class="composer" id="composer"><button type="button" class="mic" id="mic" title="Voice input">🎙</button><textarea id="prompt" rows="1" placeholder="Ask anything or describe what you want..."></textarea><button class="send" type="submit" title="Send">➤</button></form><p class="disclaimer">BlueAI can make mistakes. Check important information.</p></div>
-  </main>
-</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="mark">✦</div><span>BlueAI</span></div>
+      <button class="new-chat" id="newChat">＋ <span>New chat</span></button>
+      <nav class="nav" aria-label="AI tools">
+        <button class="active" data-tool="Chat">⌂ <span>Chat</span></button>
+        <button data-tool="Voice">◉ <span>Voice</span></button>
+        <button data-tool="Images">▧ <span>Images</span></button>
+        <button data-tool="Videos">▶ <span>Videos</span></button>
+      </nav>
+      <div class="foot">Free demo · AI connection not configured</div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="title" id="toolTitle">Chat</div>
+        <div class="top-controls">
+          <label class="level-wrap" for="level">Level
+            <select class="select" id="level" aria-label="Assistant level">
+              <option value="Basic">Basic</option>
+              <option value="Standard">Standard</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Dev Mode">Dev Mode 🔒</option>
+            </select>
+          </label>
+          <span class="dev-label" id="devLabel">DEV MODE</span>
+        </div>
+      </header>
+      <section class="workspace"><div class="content">
+        <div class="welcome" id="welcome"><h1>What do you need help with?</h1><p>Choose a tool, pick how simple or detailed you want the assistant to be, and get started.</p>
+          <div class="cards">
+            <button class="card" data-prompt="Help me plan my day"><b>✦</b>Plan my day</button>
+            <button class="card" data-prompt="Help me write a clear email"><b>✎</b>Write an email</button>
+            <button class="card" data-prompt="Help me brainstorm ideas"><b>◈</b>Brainstorm ideas</button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </div></section>
+      <div class="composer-wrap"><form class="composer" id="composer"><button type="button" class="mic" id="mic" title="Voice input">🎙</button><textarea id="prompt" rows="1" placeholder="Type a message..."></textarea><button type="submit" class="send" aria-label="Send">➤</button></form><p class="note">Demo interface only. Connect an AI service for generated responses.</p></div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="devModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="unlockForm"><h2 id="modalTitle">Unlock Dev Mode</h2><p>Enter the developer passcode to enable the highest assistant level.</p><input id="passcode" type="password" inputmode="numeric" autocomplete="off" placeholder="Passcode" aria-label="Developer passcode"><div class="error" id="error"></div><div class="modal-actions"><button type="button" id="cancel">Cancel</button><button class="unlock" type="submit">Unlock</button></div></form>
+  </div>
 <script>
-const prompt=document.querySelector('#prompt'), messages=document.querySelector('#messages'), welcome=document.querySelector('#welcome'), composer=document.querySelector('#composer');
-composer.addEventListener('submit',e=>{e.preventEventDefault?.()});
-composer.onsubmit=e=>{e.preventDefault();const text=prompt.value.trim();if(!text)return;welcome.style.display='none';messages.insertAdjacentHTML('beforeend',`<div class="message user"><div class="avatar">Y</div><div class="bubble"></div></div>`);messages.lastElementChild.querySelector('.bubble').textContent=text;prompt.value='';prompt.style.height='44px';setTimeout(()=>{messages.insertAdjacentHTML('beforeend',`<div class="message"><div class="avatar">✦</div><div class="bubble"></div></div>`);messages.lastElementChild.querySelector('.bubble').textContent='This is a front-end demo. Connect a server-side AI API to generate real responses.';document.querySelector('.workspace').scrollTop=document.querySelector('.workspace').scrollHeight},400)};
-prompt.addEventListener('input',()=>{prompt.style.height='44px';prompt.style.height=Math.min(prompt.scrollHeight,160)+'px'});
-document.querySelectorAll('.quick-card').forEach(card=>card.onclick=()=>{prompt.value=card.dataset.prompt;prompt.focus()});
-document.querySelectorAll('.nav-button').forEach(button=>button.onclick=()=>{document.querySelector('.nav-button.active')?.classList.remove('active');button.classList.add('active');document.querySelector('#modeTitle').textContent=button.dataset.mode});
-document.querySelector('#newChat').onclick=()=>{messages.innerHTML='';welcome.style.display='block';prompt.value=''};
-if('webkitSpeechRecognition' in window||'SpeechRecognition' in window){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;const recognition=new Recognition();recognition.onresult=e=>prompt.value=e.results[0][0].transcript;document.querySelector('#mic').onclick=()=>recognition.start()}else document.querySelector('#mic').onclick=()=>alert('Speech recognition is not supported by this browser.');
+  const promptBox=document.getElementById('prompt'), messages=document.getElementById('messages'), welcome=document.getElementById('welcome'), levelSelect=document.getElementById('level');
+  const modal=document.getElementById('devModal'), passcode=document.getElementById('passcode'), error=document.getElementById('error');
+  let unlocked=false, previousLevel='Basic';
+  levelSelect.addEventListener('change',()=>{
+    if(levelSelect.value==='Dev Mode'&&!unlocked){previousLevel='Advanced';modal.style.display='grid';passcode.value='';error.textContent='';passcode.focus()}
+    else document.getElementById('devLabel').style.display=levelSelect.value==='Dev Mode'?'inline':'none';
+  });
+  function closeModal(){modal.style.display='none';if(!unlocked)levelSelect.value=previousLevel}
+  document.getElementById('cancel').onclick=closeModal;
+  document.getElementById('unlockForm').onsubmit=e=>{e.preventDefault();if(passcode.value==='5291'){unlocked=true;levelSelect.value='Dev Mode';document.getElementById('devLabel').style.display='inline';modal.style.display='none'}else{error.textContent='Incorrect passcode. Try again.';passcode.select()}};
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.querySelectorAll('.nav button').forEach(button=>button.onclick=()=>{document.querySelector('.nav button.active')?.classList.remove('active');button.classList.add('active');document.getElementById('toolTitle').textContent=button.dataset.tool});
+  document.querySelectorAll('.card').forEach(card=>card.onclick=()=>{promptBox.value=card.dataset.prompt;promptBox.focus()});
+  document.getElementById('newChat').onclick=()=>{messages.innerHTML='';welcome.style.display='block';promptBox.value=''};
+  document.getElementById('composer').onsubmit=e=>{e.preventDefault();const text=promptBox.value.trim();if(!text)return;welcome.style.display='none';const user=document.createElement('div');user.className='message user';user.innerHTML='<div class="avatar">Y</div><div class="bubble"></div>';user.querySelector('.bubble').textContent=text;messages.appendChild(user);promptBox.value='';const reply=document.createElement('div');reply.className='message';reply.innerHTML='<div class="avatar">✦</div><div class="bubble"></div>';reply.querySelector('.bubble').textContent=`${levelSelect.value} mode is selected. This is a front-end demo; connect an AI service to generate real answers.`;messages.appendChild(reply);document.querySelector('.workspace').scrollTop=document.querySelector('.workspace').scrollHeight};
+  promptBox.addEventListener('input',()=>{promptBox.style.height='42px';promptBox.style.height=Math.min(promptBox.scrollHeight,140)+'px'});
+  if('webkitSpeechRecognition'in window||'SpeechRecognition'in window){const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;const recognition=new Speech();recognition.onresult=e=>{promptBox.value=e.results[0][0].transcript};document.getElementById('mic').onclick=()=>recognition.start()}else document.getElementById('mic').onclick=()=>alert('Voice input is not supported in this browser.');
 </script>
 </body>
 </html>
